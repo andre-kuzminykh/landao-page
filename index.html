@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landao — AI companion for daily reflection</title>
+  <meta name="claude:search" content="Marketing landing page for Landao, an AI companion in Telegram for one-minute daily reflections. Visitors read how it works, try a mood picker that shows example replies, and open the bot. Clean white design with blue buttons, a phone mock-up of the chat, colourful mood faces and an FAQ, in English and Russian.">
+  <meta name="description" content="Landao is an AI companion for daily reflection in Telegram. Get guidance each morning, say how you feel in a one-minute voice note or video circle, and receive a warm, thoughtful reply.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Landao — a minute a day to hear yourself">
+  <meta property="og:description" content="An AI companion for daily reflection in Telegram. Guidance every morning, one-minute voice reflections and a warm reply.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#main" aria-label="Landao">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="4.4" fill="currentColor"/></svg>
+      <span>Landao</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#moods" data-i18n="nav.moods">Moods</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="top-act">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://t.me/" data-bot>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.2 2.9 10.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.5c.2.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7l3.2-15.1c.2-1.1-.8-1.9-1.9-1.6Zm-3 3.6-8.6 7.8-.4 3.5-1.3-4.2 10-6.6c.3-.2.6.2.3.5Z" fill="currentColor"/></svg>
+        <span data-i18n="cta.open">Open in Telegram</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="pill"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.pill">AI companion for daily reflection</span></p>
+        <h1 data-i18n="hero.title">A minute a day to hear yourself.</h1>
+        <p class="lead" data-i18n="hero.lead">Landao starts your morning with a short piece of guidance. Tell it how you feel in a 60‑second voice note or video circle, and get a warm, thoughtful reply — no judgment, no noise.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://t.me/" data-bot>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.2 2.9 10.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.5c.2.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7l3.2-15.1c.2-1.1-.8-1.9-1.9-1.6Zm-3 3.6-8.6 7.8-.4 3.5-1.3-4.2 10-6.6c.3-.2.6.2.3.5Z" fill="currentColor"/></svg>
+            <span data-i18n="cta.start">Start in Telegram</span>
+          </a>
+          <a class="btn btn-ghost" href="#how">
+            <span data-i18n="cta.how">See how it works</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <ul class="facts">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.f1">Free to start</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.f2">Nothing to install</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.f3">Private by default</span></li>
+        </ul>
+      </div>
+
+      <figure class="hero-art">
+        <div class="device" aria-hidden="true">
+          <div class="phone">
+            <div class="screen">
+              <div class="sbar">
+                <span>9:41</span>
+                <span class="island"></span>
+                <span class="sicons">
+                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="2"/><rect x="24" y="4" width="1.6" height="4" rx=".8" opacity=".45"/></svg>
+                </span>
+              </div>
+              <div class="chat-head">
+                <svg class="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <img class="ava" src="assets/logo.svg" alt="">
+                <div class="who"><b>Landao</b><small data-i18n="ph.status">bot</small></div>
+              </div>
+              <div class="chat">
+                <div class="msg in guide">
+                  <span class="lbl" data-i18n="ph.guideLbl">Guidance of the day</span>
+                  <p data-i18n="ph.guide">Separate what you can change from what you can’t. Spend today’s energy only on the first.</p>
+                </div>
+                <div class="msg in">
+                  <p data-i18n="ph.ask">How are you feeling?</p>
+                  <div class="mini-moods">
+                    <img src="assets/face-1.png" alt=""><img src="assets/face-2.png" alt="" class="on"><img src="assets/face-3.png" alt=""><img src="assets/face-4.png" alt=""><img src="assets/face-5.png" alt=""><img src="assets/face-6.png" alt=""><img src="assets/face-7.png" alt="">
+                  </div>
+                </div>
+                <div class="msg out voice">
+                  <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                  <span class="bars"></span>
+                  <span class="dur">0:42</span>
+                </div>
+                <div class="msg in">
+                  <p data-i18n="ph.reply">The worry was there, and you still did what mattered. That’s the skill — and it grows with practice.</p>
+                </div>
+              </div>
+              <div class="chat-input">
+                <span data-i18n="ph.input">Message</span>
+                <span class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float f-match">
+            <div class="pair"><img src="assets/face-2.png" alt=""><img src="assets/face-5.png" alt=""></div>
+            <div><b data-i18n="fl.match">It’s a match</b><small data-i18n="fl.matchSub">You supported each other</small></div>
+          </div>
+          <div class="float f-stream">
+            <div class="f-row"><b data-i18n="fl.stream">In the stream</b><span class="live" data-i18n="fl.live">Live</span></div>
+            <div class="meter"><i style="width:68%"></i></div>
+            <small data-i18n="fl.streamSub">No name · fades in 16 h</small>
+          </div>
+        </div>
+        <figcaption data-i18n="ph.caption">Example conversation</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="how.title">One minute a day is enough.</h2>
+        <p data-i18n="how.lead">Landao lives in the messenger you already use. Three small moments turn into a daily habit of noticing yourself.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="viz viz-notif" aria-hidden="true">
+            <div class="notif ghost"></div>
+            <div class="notif">
+              <img src="assets/logo.svg" alt="">
+              <div>
+                <div class="n-top"><b>Landao</b><span data-i18n="s1.now">now</span></div>
+                <b class="n-title" data-i18n="ph.guideLbl">Guidance of the day</b>
+                <p data-i18n="s1.notif">Separate what you can change from what you can’t.</p>
+              </div>
+            </div>
+          </div>
+          <span class="when" data-i18n="s1.when">Morning</span>
+          <h3 data-i18n="s1.title">Guidance for the day</h3>
+          <p data-i18n="s1.text">A short, practical idea from a 366‑day cycle of stoic wisdom. One paragraph, no lecture.</p>
+        </li>
+        <li class="step">
+          <div class="viz viz-rec" aria-hidden="true">
+            <div class="rec-moods">
+              <img src="assets/face-1.png" alt=""><img src="assets/face-2.png" alt=""><img src="assets/face-3.png" alt=""><img src="assets/face-4.png" alt="" class="on"><img src="assets/face-5.png" alt=""><img src="assets/face-6.png" alt=""><img src="assets/face-7.png" alt="">
+            </div>
+            <div class="rec">
+              <span class="rec-btn"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <div class="rec-bar"><i></i></div>
+              <span class="rec-t">0:42 / 1:00</span>
+            </div>
+          </div>
+          <span class="when" data-i18n="s2.when">Any time</span>
+          <h3 data-i18n="s2.title">Say how you feel</h3>
+          <p data-i18n="s2.text">Pick one of seven moods, then record a voice note or a video circle up to 60 seconds.</p>
+        </li>
+        <li class="step">
+          <div class="viz viz-reply" aria-hidden="true">
+            <div class="typing"><i></i><i></i><i></i></div>
+            <div class="bubble" data-i18n="s3.bubble">You noticed the feeling instead of running from it. That’s where change begins.</div>
+            <span class="tag" data-i18n="s3.tag">Grounded in CBT techniques</span>
+          </div>
+          <span class="when" data-i18n="s3.when">A moment later</span>
+          <h3 data-i18n="s3.title">Get a thoughtful reply</h3>
+          <p data-i18n="s3.text">Landao listens and answers with empathy, drawing on CBT techniques. It reflects, supports and never judges.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Moods -->
+  <section class="band blue" id="moods">
+    <div class="wrap">
+      <div class="head center">
+        <h2 data-i18n="moods.title">Start from how you actually feel.</h2>
+        <p data-i18n="moods.lead">Seven moods, from terrible to wonderful. Landao meets you where you are — and the stream shows waves from people who feel the same today.</p>
+      </div>
+      <div class="picker" id="picker" role="radiogroup" aria-label="Mood"></div>
+      <div class="answer" aria-live="polite">
+        <img id="ans-img" src="assets/face-2.png" alt="">
+        <div class="ans-body">
+          <span class="ans-mood"><span data-i18n="moods.you">Mood</span> · <b id="ans-name">Anxious</b></span>
+          <p id="ans-text">Anxiety often speaks about the future as if it has already happened. Notice the thought, then come back to what is true right now. A slow breath in, a longer breath out.</p>
+          <span class="ans-note" data-i18n="moods.example">Example of a Landao reply</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="feat.title">Small rituals. Real connection.</h2>
+        <p data-i18n="feat.lead">Everything in Landao takes about a minute — and gives something back.</p>
+      </div>
+      <div class="bento">
+        <article class="card c-wide">
+          <div class="c-text">
+            <h3 data-i18n="f1.title">A year of guidance</h3>
+            <p data-i18n="f1.text">366 daily lessons on control, choice, clarity and calm — each distilled into a paragraph you can act on today.</p>
+          </div>
+          <div class="days" aria-hidden="true">
+            <div class="day today"><span data-i18n="f1.d1">Day 1</span><b data-i18n="f1.t1">Control and choice</b></div>
+            <div class="day"><span data-i18n="f1.d2">Day 2</span><b data-i18n="f1.t2">Education is freedom</b></div>
+            <div class="day"><span data-i18n="f1.d3">Day 3</span><b data-i18n="f1.t3">The art of saying no</b></div>
+            <div class="day"><span data-i18n="f1.d4">Day 4</span><b data-i18n="f1.t4">The big three of stoicism</b></div>
+            <div class="day"><span data-i18n="f1.d5">Day 5</span><b data-i18n="f1.t5">Clarify your intentions</b></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="viz-voice" aria-hidden="true">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+            <span class="bars"></span>
+            <span class="dur">0:58</span>
+          </div>
+          <h3 data-i18n="f2.title">Voice or video circle</h3>
+          <p data-i18n="f2.text">Talk the way you would to a friend. Up to a minute — Landao transcribes it for you.</p>
+        </article>
+        <article class="card">
+          <div class="viz-ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#DCE6FF" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1D5FF5" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="88" transform="rotate(-90 60 60)"/></svg>
+            <b data-i18n="f3.ring">24 h</b>
+          </div>
+          <h3 data-i18n="f3.title">A stream that fades</h3>
+          <p data-i18n="f3.text">Share a wave with people who feel the same. It stays in the stream for 24 hours, then it’s gone.</p>
+        </article>
+        <article class="card">
+          <div class="viz-match" aria-hidden="true">
+            <img src="assets/face-3.png" alt="">
+            <span class="link"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <img src="assets/face-6.png" alt="">
+          </div>
+          <h3 data-i18n="f4.title">Matches that mean something</h3>
+          <p data-i18n="f4.text">When you and someone else support each other’s waves, Landao introduces you.</p>
+        </article>
+        <article class="card">
+          <div class="viz-del" aria-hidden="true">
+            <b data-i18n="f5.q">Delete this wave?</b>
+            <div><span class="ghost-b" data-i18n="f5.no">Cancel</span><span class="solid-b" data-i18n="f5.yes">Delete</span></div>
+          </div>
+          <h3 data-i18n="f5.title">Yours to delete</h3>
+          <p data-i18n="f5.text">Changed your mind? Remove any wave you’ve shared in two taps.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section class="band soft" id="roadmap">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="road.title">Where Landao is going.</h2>
+        <p data-i18n="road.lead">First, Landao helps you connect with yourself. Then it helps you find your people — by who you are, not by photos.</p>
+      </div>
+      <ol class="road">
+        <li class="now">
+          <span class="chip" data-i18n="r1.tag">Available now</span>
+          <h3 data-i18n="r1.title">Telegram companion</h3>
+          <p data-i18n="r1.text">Moods, voice reflections, AI replies, the stream and matches.</p>
+        </li>
+        <li>
+          <span class="chip" data-i18n="r2.tag">In development</span>
+          <h3 data-i18n="r2.title">Question of the day</h3>
+          <p data-i18n="r2.text">A daily question, 24 hours to reflect in text, voice or video, and a streak to keep.</p>
+        </li>
+        <li>
+          <span class="chip" data-i18n="r3.tag">Planned</span>
+          <h3 data-i18n="r3.title">Memory and persona</h3>
+          <p data-i18n="r3.text">A calendar of your days with summaries, and a portrait of you that grows with every reflection.</p>
+        </li>
+        <li>
+          <span class="chip" data-i18n="r4.tag">Planned</span>
+          <h3 data-i18n="r4.title">Find your people</h3>
+          <p data-i18n="r4.text">Friends, love and work — matched by personality, in a chat that keeps no history.</p>
+        </li>
+      </ol>
+      <p class="fine" data-i18n="road.note">The roadmap may change as Landao grows.</p>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="band" id="privacy">
+    <div class="wrap split">
+      <div>
+        <h2 data-i18n="priv.title">Your inner world stays yours.</h2>
+        <p class="lead-s" data-i18n="priv.lead">Reflection only works when it feels safe. So Landao follows a few simple rules.</p>
+        <ul class="checks">
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="p1">Reflections stay private unless you choose to share them.</span></li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="p2">Shared waves don’t show your name and leave the stream after 24 hours.</span></li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="p3">Your username is revealed only after a mutual match.</span></li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="p4">Landao supports you, but doesn’t diagnose or replace a specialist.</span></li>
+        </ul>
+      </div>
+      <div class="vis-card" aria-hidden="true">
+        <b class="vis-q" data-i18n="vis.q">Who sees this reflection?</b>
+        <div class="opt on">
+          <span class="radio"></span>
+          <div><b data-i18n="vis.me">Only me</b><small data-i18n="vis.meSub">Landao’s reply is just for you</small></div>
+          <svg class="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div class="opt">
+          <span class="radio"></span>
+          <div><b data-i18n="vis.stream">Stream</b><small data-i18n="vis.streamSub">Without your name · 24 hours</small></div>
+        </div>
+        <div class="vis-foot">
+          <img src="assets/face-4.png" alt="">
+          <span data-i18n="vis.foot">Private by default. Sharing is always your choice.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="band" id="faq">
+    <div class="wrap faq">
+      <div class="faq-head">
+        <h2 data-i18n="faq.title">Questions, answered.</h2>
+        <p data-i18n="faq.lead">The short version: it’s simple, private and takes a minute.</p>
+      </div>
+      <div class="qa">
+        <details open>
+          <summary><span data-i18n="q1">Is Landao a therapist?</span><i aria-hidden="true"></i></summary>
+          <p data-i18n="a1">No. Landao is an AI companion for self‑reflection. It offers support and a gentle perspective based on CBT techniques, but it doesn’t diagnose and doesn’t replace a professional. If you are in crisis, call your local emergency number.</p>
+        </details>
+        <details>
+          <summary><span data-i18n="q2">How much does it cost?</span><i aria-hidden="true"></i></summary>
+          <p data-i18n="a2">Landao is free to start. Open the bot in Telegram and record your first reflection right away.</p>
+        </details>
+        <details>
+          <summary><span data-i18n="q3">How long can a recording be?</span><i aria-hidden="true"></i></summary>
+          <p data-i18n="a3">Up to 60 seconds — a voice note or a video circle. Short is the point: a minute is enough to notice what’s going on.</p>
+        </details>
+        <details>
+          <summary><span data-i18n="q4">Who can see what I record?</span><i aria-hidden="true"></i></summary>
+          <p data-i18n="a4">Only you, until you tap “Send to stream”. To transcribe and reply, recordings are processed by AI models (OpenAI). Shared waves appear without your name and disappear from the stream after 24 hours.</p>
+        </details>
+        <details>
+          <summary><span data-i18n="q5">How do matches work?</span><i aria-hidden="true"></i></summary>
+          <p data-i18n="a5">In the stream you can react to other people’s waves. When you and another person have reacted to each other, Landao lets you both know and shares your usernames, so you can say hello.</p>
+        </details>
+        <details>
+          <summary><span data-i18n="q6">Which languages does Landao speak?</span><i aria-hidden="true"></i></summary>
+          <p data-i18n="a6">Russian today. English is coming with the web app.</p>
+        </details>
+        <details>
+          <summary><span data-i18n="q7">Who is Landao for?</span><i aria-hidden="true"></i></summary>
+          <p data-i18n="a7">For adults (18+) who want to understand themselves a little better — one minute at a time.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="end">
+    <div class="end-art" aria-hidden="true">
+      <img src="assets/mood-1.png" alt=""><img src="assets/mood-3.png" alt=""><img src="assets/mood-5.png" alt=""><img src="assets/mood-7.png" alt=""><img src="assets/mood-2.png" alt=""><img src="assets/mood-6.png" alt="">
+    </div>
+    <div class="wrap end-in">
+      <h2 data-i18n="end.title">Your first reflection takes one minute.</h2>
+      <p data-i18n="end.text">Open Landao in Telegram, pick how you feel and say it out loud.</p>
+      <a class="btn btn-white" href="https://t.me/" data-bot>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.2 2.9 10.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.5c.2.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7l3.2-15.1c.2-1.1-.8-1.9-1.9-1.6Zm-3 3.6-8.6 7.8-.4 3.5-1.3-4.2 10-6.6c.3-.2.6.2.3.5Z" fill="currentColor"/></svg>
+        <span data-i18n="cta.start">Start in Telegram</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#main" aria-label="Landao">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="4.4" fill="currentColor"/></svg>
+        <span>Landao</span>
+      </a>
+      <p data-i18n="hero.pill">AI companion for daily reflection</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="https://t.me/" data-bot>Telegram</a>
+    </nav>
+  </div>
+  <div class="wrap foot-base">
+    <span>© 2026 Landao · 18+</span>
+    <span data-i18n="foot.note">Landao is not a medical service and does not replace professional help. If you are in crisis, call your local emergency number.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
