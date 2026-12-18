@@ -1,171 +1,173 @@
 {
   /* ------------------------------------------------------------------
-     Configuration
-     Set the bot's Telegram username (without @) and every
-     "Open / Start in Telegram" button will point to it.
+     Настройка: адрес веб-приложения Landao.
+     Все кнопки «Открыть Landao» и «Начать свою книгу» ведут сюда.
+     Пока адрес пустой, кнопки никуда не уводят со страницы.
      ------------------------------------------------------------------ */
-  const BOT_USERNAME = '';
-  const BOT_URL = BOT_USERNAME ? `https://t.me/${BOT_USERNAME}` : 'https://t.me/';
+  const APP_URL = '';   // например 'https://landao.app/'
 
-  for (const a of document.querySelectorAll('[data-bot]')) {
-    a.href = BOT_URL;
-    a.target = '_blank';
-    a.rel = 'noopener';
+  if (APP_URL) {
+    for (const a of document.querySelectorAll('[data-app]')) a.href = APP_URL;
   }
 
   /* ------------------------------------------------------------------
-     Moods — names and example replies, in the order the bot uses
+     English. Russian lives in the HTML; keys match data-i18n,
+     data-i18n-alt and data-i18n-aria.
      ------------------------------------------------------------------ */
-  const MOODS = [
-    { en: ['Terrible', 'That sounds really heavy, and it makes sense to feel this way. You don’t have to fix everything today — name one thing within your control right now, and let that be enough.'],
-      ru: ['Ужасно', 'Похоже, сейчас очень тяжело, и так себя чувствовать — нормально. Не нужно решать всё сегодня. Назови одну вещь, которая в твоих силах прямо сейчас, — этого достаточно.'] },
-    { en: ['Anxious', 'Anxiety often speaks about the future as if it has already happened. Notice the thought, then come back to what is true right now. A slow breath in, a longer breath out.'],
-      ru: ['Тревожно', 'Тревога часто говорит о будущем так, будто оно уже случилось. Заметь эту мысль и вернись к тому, что правда сейчас. Медленный вдох — и выдох чуть длиннее.'] },
-    { en: ['Sad', 'Sadness is a sign that something matters to you. Let it be here without judging yourself. A short walk or a message to someone close can soften the day a little.'],
-      ru: ['Грустно', 'Грусть — знак того, что для тебя что-то важно. Позволь ей быть, не осуждая себя. Короткая прогулка или сообщение близкому человеку могут немного смягчить день.'] },
-    { en: ['Okay', 'An ordinary day is a good day to notice small things. What went quietly well today counts too, even if it didn’t feel like a big deal.'],
-      ru: ['Нормально', 'Обычный день — хороший повод заметить мелочи. То, что сегодня тихо получилось, тоже считается, даже если это не кажется чем-то большим.'] },
-    { en: ['Joyful', 'Love that. Take a second to notice what brought this joy — it’s a useful hint about what you need more of.'],
-      ru: ['Радостно', 'Как здорово! Задержись на секунду и заметь, что принесло эту радость, — это подсказка, чего тебе стоит делать больше.'] },
-    { en: ['Cheerful', 'Your energy comes through. Share a little of it with someone today — good moods grow when they’re passed along.'],
-      ru: ['Весело', 'Твоя энергия чувствуется! Поделись ею с кем-нибудь сегодня — хорошее настроение растёт, когда его передают дальше.'] },
-    { en: ['Wonderful', 'What a feeling. Remember this moment — on harder days it will remind you that good days are real, and they come back.'],
-      ru: ['Прекрасно', 'Какое чувство! Запомни этот момент — в трудные дни он напомнит, что хорошие дни реальны и они возвращаются.'] }
-  ];
-
-  /* ------------------------------------------------------------------
-     Russian copy. English lives in the HTML and is captured on load.
-     ------------------------------------------------------------------ */
-  const RU = {
-    'skip': 'Перейти к содержанию',
-    'nav.how': 'Как это работает',
-    'nav.moods': 'Эмоции',
-    'nav.features': 'Возможности',
-    'nav.privacy': 'Приватность',
-    'nav.faq': 'Вопросы',
-    'cta.open': 'Открыть в Telegram',
-    'cta.start': 'Начать в Telegram',
-    'cta.how': 'Как это работает',
-    'hero.pill': 'AI-компаньон для ежедневной рефлексии',
-    'hero.title': 'Минута в день, чтобы услышать себя.',
-    'hero.lead': 'Ландао начинает твоё утро с короткого наставления. Расскажи, что чувствуешь, в голосовом или кружке до минуты — и получи тёплый, вдумчивый ответ. Без оценок и лишнего шума.',
-    'hero.f1': 'Бесплатно',
-    'hero.f2': 'Ничего не нужно устанавливать',
-    'hero.f3': 'Приватно по умолчанию',
-    'ph.status': 'бот',
-    'ph.guideLbl': 'Наставление дня',
-    'ph.guide': 'Отдели то, что можешь изменить, от того, что не можешь. Сегодня трать силы только на первое.',
-    'ph.ask': 'Как ты себя чувствуешь?',
-    'ph.reply': 'Тревога была, но важное всё равно сделано. Это и есть навык — и он растёт с практикой.',
-    'ph.input': 'Сообщение',
-    'ph.caption': 'Пример диалога',
-    'fl.match': 'У вас мэтч',
-    'fl.matchSub': 'Вы поддержали друг друга',
-    'fl.stream': 'В потоке',
-    'fl.live': 'В эфире',
-    'fl.streamSub': 'Без имени · исчезнет через 16 ч',
-    'how.title': 'Одной минуты в день достаточно.',
-    'how.lead': 'Ландао живёт в мессенджере, которым ты уже пользуешься. Три небольших момента складываются в привычку замечать себя.',
-    's1.now': 'сейчас',
-    's1.notif': 'Отдели то, что можешь изменить, от того, что не можешь.',
-    's1.when': 'Утро',
-    's1.title': 'Наставление дня',
-    's1.text': 'Короткая практичная мысль из годового цикла стоической мудрости — 366 дней. Один абзац, без нотаций.',
-    's2.when': 'В любое время',
-    's2.title': 'Расскажи, что чувствуешь',
-    's2.text': 'Выбери одну из семи эмоций и запиши голосовое или кружок до 60 секунд.',
-    's3.bubble': 'Чувство замечено, а не загнано вглубь. С этого и начинаются перемены.',
-    's3.tag': 'С опорой на техники КПТ',
-    's3.when': 'Через мгновение',
-    's3.title': 'Получи бережный ответ',
-    's3.text': 'Ландао слушает и отвечает с сочувствием, опираясь на техники КПТ. Отражает, поддерживает и никогда не осуждает.',
-    'moods.title': 'Начни с того, что чувствуешь на самом деле.',
-    'moods.lead': 'Семь эмоций — от «ужасно» до «прекрасно». Ландао принимает тебя в любом состоянии, а поток показывает вейвы людей, которые сегодня чувствуют то же самое.',
-    'moods.you': 'Эмоция',
-    'moods.example': 'Пример ответа Ландао',
-    'feat.title': 'Маленькие ритуалы. Настоящая связь.',
-    'feat.lead': 'Всё в Ландао занимает около минуты — и даёт что-то взамен.',
-    'f1.title': 'Год наставлений',
-    'f1.text': '366 уроков о контроле, выборе, ясности и спокойствии — каждый в одном абзаце, который можно применить сегодня.',
-    'f1.d1': 'День 1', 'f1.t1': 'Контроль и выбор',
-    'f1.d2': 'День 2', 'f1.t2': 'Образование — это свобода',
-    'f1.d3': 'День 3', 'f1.t3': 'Умение говорить «нет»',
-    'f1.d4': 'День 4', 'f1.t4': 'Большая тройка стоицизма',
-    'f1.d5': 'День 5', 'f1.t5': 'Проясни свои намерения',
-    'f2.title': 'Голос или кружок',
-    'f2.text': 'Говори, как с другом. До минуты — Ландао сам расшифрует запись.',
-    'f3.ring': '24 ч',
-    'f3.title': 'Поток, который исчезает',
-    'f3.text': 'Поделись вейвом с теми, кто чувствует то же. Он живёт в потоке 24 часа — и исчезает.',
-    'f4.title': 'Мэтчи со смыслом',
-    'f4.text': 'Когда вы с кем-то поддержали вейвы друг друга, Ландао вас познакомит.',
-    'f5.q': 'Удалить вейв?',
-    'f5.no': 'Отменить',
-    'f5.yes': 'Удалить',
-    'f5.title': 'Удалить можно всегда',
-    'f5.text': 'Хочешь убрать? Любой опубликованный вейв удаляется в два касания.',
-    'road.title': 'Куда движется Ландао.',
-    'road.lead': 'Сначала Ландао помогает соединиться с собой. Потом — найти своих людей: по тому, кто ты есть, а не по фото.',
-    'r1.tag': 'Уже доступно',
-    'r1.title': 'Компаньон в Telegram',
-    'r1.text': 'Эмоции, голосовые размышления, ответы AI, поток и мэтчи.',
-    'r2.tag': 'В разработке',
-    'r2.title': 'Вопрос дня',
-    'r2.text': 'Ежедневный вопрос, 24 часа на размышление текстом, голосом или видео — и стрик, который хочется сохранить.',
-    'r3.tag': 'В планах',
-    'r3.title': 'Память и личность',
-    'r3.text': 'Календарь твоих дней с итогами и портрет личности, который растёт с каждым размышлением.',
-    'r4.tag': 'В планах',
-    'r4.title': 'Найти своих',
-    'r4.text': 'Друзья, любовь и дело — подбор по близости личностей, в чате, который не хранит историю.',
-    'road.note': 'План может меняться по мере развития Ландао.',
-    'priv.title': 'Твой внутренний мир остаётся твоим.',
-    'priv.lead': 'Рефлексия работает, только когда безопасно. Поэтому у Ландао несколько простых правил.',
-    'p1': 'Размышления остаются личными, пока ты не решишь ими поделиться.',
-    'p2': 'Опубликованные вейвы не показывают твоё имя и уходят из потока через 24 часа.',
-    'p3': 'Твой ник открывается только при взаимном мэтче.',
-    'p4': 'Ландао поддерживает, но не ставит диагнозов и не заменяет специалиста.',
-    'vis.q': 'Кто видит это размышление?',
-    'vis.me': 'Только я',
-    'vis.meSub': 'Ответ Ландао — только для тебя',
-    'vis.stream': 'Поток',
-    'vis.streamSub': 'Без имени · 24 часа',
-    'vis.foot': 'Приватно по умолчанию. Делиться — всегда твой выбор.',
-    'faq.title': 'Ответы на вопросы.',
-    'faq.lead': 'Коротко: это просто, приватно и занимает минуту.',
-    'q1': 'Ландао — это психолог?',
-    'a1': 'Нет. Ландао — AI-компаньон для саморефлексии. Он поддерживает и помогает бережно взглянуть на ситуацию, опираясь на техники КПТ, но не ставит диагнозов и не заменяет специалиста. Если тебе очень плохо, позвони в местную экстренную службу.',
-    'q2': 'Сколько это стоит?',
-    'a2': 'Начать можно бесплатно: открой бота в Telegram и сразу запиши первое размышление.',
-    'q3': 'Какой длины может быть запись?',
-    'a3': 'До 60 секунд — голосовое или кружок. В краткости и смысл: минуты хватает, чтобы заметить, что происходит.',
-    'q4': 'Кто видит мои записи?',
-    'a4': 'Только ты — пока не нажмёшь «Отправить в поток». Чтобы расшифровать запись и ответить, её обрабатывают модели AI (OpenAI). Опубликованные вейвы показываются без имени и исчезают из потока через 24 часа.',
-    'q5': 'Как работают мэтчи?',
-    'a5': 'В потоке можно реагировать на вейвы других людей. Когда вы с кем-то отреагировали друг на друга, Ландао сообщит об этом обоим и покажет ники — можно написать.',
-    'q6': 'На каком языке говорит Ландао?',
-    'a6': 'Сейчас — на русском. Английский появится вместе с веб-приложением.',
-    'q7': 'Для кого Ландао?',
-    'a7': 'Для взрослых (18+), которые хотят чуть лучше понимать себя — по минуте в день.',
-    'end.title': 'Первое размышление займёт минуту.',
-    'end.text': 'Открой Ландао в Telegram, выбери эмоцию и скажи вслух, что на душе.',
-    'foot.note': 'Ландао не является медицинским сервисом и не заменяет профессиональную помощь. В кризисной ситуации позвони в местную экстренную службу.'
+  const EN = {
+    'skip': 'Skip to content',
+    'nav.label': 'Sections',
+    'nav.how': 'How it works',
+    'nav.book': 'Your book',
+    'nav.path': 'Stoic path',
+    'nav.people': 'People',
+    'nav.privacy': 'Privacy',
+    'nav.faq': 'FAQ',
+    'lang.label': 'Language',
+    'cta.open': 'Open Landao',
+    'cta.start': 'Start your book',
+    'cta.how': 'See how it works',
+    'hero.pill': 'A web app for phone and desktop',
+    'hero.title': 'A book about you. One page a day.',
+    'hero.lead': 'Every day Landao gives you one idea and one question. Answer out loud — Landao writes a page of your book, asks a deeper question and remembers what matters. Then it helps you find kindred spirits.',
+    'hero.f1': 'No install — runs in your browser',
+    'hero.f2': 'Sign in with email, Google or Telegram',
+    'hero.f3': 'Only you see your answers',
+    'hero.caption': 'Real Landao screens',
+    'fl.fire': 'Your fire is lit',
+    'fl.fireSub': 'Day one in a row',
+    'fl.xp': 'Lesson 1 complete',
+    'strip.label': 'At a glance',
+    'strip.1': 'Phone and desktop, one book',
+    'strip.2': 'Add it to your home screen',
+    'strip.3': 'English and Russian',
+    'strip.4': 'Light and dark theme',
+    'how.title': 'One question a day. Answer out loud.',
+    'how.lead': 'No journaling, no hunting for the right words. Just talk — Landao turns it into writing.',
+    's1.title': 'An idea and a question',
+    's1.text': 'A short lesson of stoic wisdom and a question for you. Not your topic today? Tap “Another topic”.',
+    's2.title': 'Answer out loud',
+    's2.text': 'Tap the mic and talk. Landao writes it up as a page of your book, in the third person, and keeps your voice alongside.',
+    's3.title': 'Landao asks a deeper question',
+    's3.text': 'The next question comes from your own words. Answer as long as you like — every answer is a new page.',
+    'web.title': 'It opens wherever you are.',
+    'web.lead': 'Landao is a web app. Open it in a browser on your computer or phone — or add it to your home screen and it opens like a regular app. One book on every device.',
+    'book.title': 'A book that writes itself.',
+    'book.lead': 'Every day is a page; every week, month and year is a chapter. Landao titles the chapters and writes their summaries from your pages.',
+    'book.1': 'Flip back to any past day, week, month or year.',
+    'book.2': 'The first page is your birthday.',
+    'book.3': 'Fill in the past too: Landao asks what you remember about that day.',
+    'book.4': 'Landao remembers details — a month later it asks about something you mentioned.',
+    'lv.day': 'Day',
+    'lv.week': 'Week',
+    'lv.month': 'Month',
+    'lv.year': 'Year',
+    'path.title': 'The Stoic Path: 366 lessons for a year.',
+    'path.lead': 'Lessons go in order — from clarity of mind to meditations on mortality. Answers earn XP; days in a row keep your fire burning. Miss a day and the same lesson comes back with a reminder.',
+    'st.lessons': 'lessons',
+    'st.chapters': 'chapters',
+    'st.parts': 'parts',
+    'st.levels': 'levels',
+    'pt.1n': 'Part I',
+    'pt.1': 'The Discipline of Perception',
+    'pt.2n': 'Part II',
+    'pt.2': 'The Discipline of Action',
+    'pt.3n': 'Part III',
+    'pt.3': 'The Discipline of Will',
+    'ch.1': 'Clarity',
+    'ch.2': 'Passions and Emotions',
+    'ch.3': 'Awareness',
+    'ch.4': 'Unbiased Thought',
+    'ch.5': 'Right Action',
+    'ch.6': 'Problem Solving',
+    'ch.7': 'Duty',
+    'ch.8': 'Pragmatism',
+    'ch.9': 'Fortitude and Resilience',
+    'ch.10': 'Virtue and Kindness',
+    'ch.11': 'Acceptance',
+    'ch.12': 'Meditation on Mortality',
+    'more.title': 'Talk to yourself. Share when you want to.',
+    'more.lead': 'Your book doesn’t just pile up — you can talk to it, and share its best pages.',
+    'c1.title': 'Chat with yourself',
+    'c1.text': 'Ask “What matters most to me right now?” and Landao answers from your own entries. By text or voice.',
+    'c2.title': 'A wave — a reel from your answer',
+    'c2.text': 'Build a 9:16 reel from your voice, photos and captions. Share it or just download it.',
+    'c3.title': 'Your profile is a book',
+    'c3.text': 'Pages you open are visible by link or on your profile. You see who reacted and how many people viewed.',
+    'ppl.eyebrow': 'Then',
+    'ppl.title': 'People who get you.',
+    'ppl.lead': 'No forms, no swiping on photos. One question — “Who are you looking for?” — and your open book tells them about you. Matching works both ways: you see people you’re right for, too.',
+    'ppl.m1': 'Friends',
+    'ppl.m2': 'Dating',
+    'ppl.m3': 'Work',
+    'ppl.1': 'Landao introduces you and suggests where to start.',
+    'ppl.2': 'A live conversation: they see you type. No “Send” button and no history — a line disappears after a day.',
+    'ppl.3': 'Matching uses only what you chose to show on your profile.',
+    'ppl.4': 'Hide, Close conversation and Report are one tap away.',
+    'priv.title': 'Your book is yours.',
+    'priv.lead': 'Being honest with yourself only works when it feels safe. So Landao keeps a few simple rules.',
+    'p1': 'Every answer is visible only to you by default.',
+    'p2': 'Sharing is your call: by link or on your profile. You can close a link anytime.',
+    'p3': 'You can delete any entry.',
+    'p4': 'OpenAI models transcribe your voice and write the replies — you agree to this when you sign up.',
+    'p5': '18+ only. Landao supports you, but doesn’t diagnose or replace a specialist.',
+    'vis.q': 'Who sees this entry?',
+    'vis.me': 'Only me',
+    'vis.meSub': 'Every entry starts this way',
+    'vis.link': 'By link',
+    'vis.linkSub': 'Until you close access',
+    'vis.profile': 'On my profile',
+    'vis.profileSub': 'Visible to anyone who opens your profile',
+    'faq.title': 'Questions, answered.',
+    'faq.lead': 'The short version: open it in a browser, answer out loud — your page is ready.',
+    'q1': 'Do I need to install anything?',
+    'a1': 'No. Landao opens in the browser on your phone and computer. On your phone you can add it to the home screen and it opens like an app.',
+    'q2': 'How do I sign in?',
+    'a2': 'With a code from an email — no password — or with Google or Telegram. The first time, Landao asks for your name and date of birth and for your consent to process your data.',
+    'q3': 'How much does it cost?',
+    'a3': 'Landao is free right now.',
+    'q4': 'Who can see my answers?',
+    'a4': 'Only you, until you share by link or on your profile. To transcribe your voice and reply, entries are processed by OpenAI models.',
+    'q5': 'Is Landao a therapist?',
+    'a5': 'No. Landao helps you understand yourself: it asks questions, writes things down and remembers. It doesn’t diagnose and doesn’t replace a specialist. If you’re in crisis right now, call your local emergency number.',
+    'q6': 'Which languages?',
+    'a6': 'English and Russian — both the interface and the lessons. You can switch in settings.',
+    'q7': 'Who is Landao for?',
+    'a7': 'For adults who want to understand themselves better and find their people. Landao is only for people aged 18 and over.',
+    'end.title': 'Your first page is today.',
+    'end.text': 'Open Landao, answer today’s question — and your book begins.',
+    'foot.tag': 'Connect with yourself. Then with your people.',
+    'foot.label': 'Footer',
+    'foot.note': 'Landao is not a medical service and does not replace professional help. If you’re in crisis right now, call your local emergency number.',
+    'alt.day': 'Lesson of the day in Landao: an idea, a question and tasks',
+    'alt.day2': 'Lesson of the day: title, idea and question',
+    'alt.answer': 'A page of the book Landao wrote from a voice answer',
+    'alt.iv': 'Landao asks the next question based on the person’s words',
+    'alt.desktop': 'Landao on a computer: the lesson of the day, with the day’s contents on the left',
+    'alt.week': 'Landao on a phone: a page of the book',
+    'alt.week2': 'Chapter of the week: a title and summary written by Landao',
+    'alt.result': 'Lesson complete screen: plus 20 XP, chapter and streak',
+    'alt.chat': 'Chat with yourself: a question and Landao’s answer',
+    'alt.reel': 'A 9:16 reel made from an answer, ready to share or download',
+    'alt.reactions': 'The author sees who reacted to an entry and how many viewed it',
+    'alt.matches': 'Matches in Friends mode: people you are right for, too',
+    'alt.live': 'Live conversation: the other person’s line appears as they type'
   };
 
   const META = {
-    en: { title: document.title, desc: document.querySelector('meta[name=description]').content },
-    ru: { title: 'Landao — AI-компаньон для ежедневной рефлексии',
-          desc: 'Landao — AI-компаньон для ежедневной рефлексии в Telegram. Утреннее наставление, размышление голосом или кружком за минуту и тёплый, вдумчивый ответ.' }
+    ru: { title: document.title, desc: document.querySelector('meta[name=description]').content },
+    en: { title: 'Landao — a book about you, one page a day',
+          desc: 'Landao is a web app for phone and desktop. One idea and one question a day: answer out loud, and Landao writes a page of your book, asks deeper and remembers what matters. Then it helps you find kindred spirits.' }
   };
 
   /* ------------------------------------------------------------------
      Language
      ------------------------------------------------------------------ */
-  const nodes = [...document.querySelectorAll('[data-i18n]')];
-  const EN = new Map(nodes.map(n => [n, n.textContent]));
+  const text = [...document.querySelectorAll('[data-i18n]')].map(n => [n, n.dataset.i18n, n.textContent]);
+  const alts = [...document.querySelectorAll('[data-i18n-alt]')].map(n => [n, n.dataset.i18nAlt, n.alt]);
+  const arias = [...document.querySelectorAll('[data-i18n-aria]')].map(n => [n, n.dataset.i18nAria, n.getAttribute('aria-label')]);
+  const shots = [...document.querySelectorAll('img[data-shot]')];
   const KEY = 'landao.lang';
-  let lang = 'en';
-  let current = 1; // index of the selected mood (Anxious)
 
   const store = {
     get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
@@ -173,92 +175,26 @@
   };
 
   function setLang(next, save) {
-    lang = next === 'ru' ? 'ru' : 'en';
+    const lang = next === 'en' ? 'en' : 'ru';
+    const en = lang === 'en';
     document.documentElement.lang = lang;
-    for (const n of nodes) {
-      const k = n.dataset.i18n;
-      n.textContent = lang === 'ru' && RU[k] ? RU[k] : EN.get(n);
+    for (const [n, k, ru] of text) n.textContent = en && EN[k] ? EN[k] : ru;
+    for (const [n, k, ru] of alts) n.alt = en && EN[k] ? EN[k] : ru;
+    for (const [n, k, ru] of arias) n.setAttribute('aria-label', en && EN[k] ? EN[k] : ru);
+    for (const img of shots) {
+      const src = `assets/app/${img.dataset.shot}-${lang}.webp`;
+      if (!img.src.endsWith(src)) img.src = src;
     }
     document.title = META[lang].title;
     document.querySelector('meta[name=description]').content = META[lang].desc;
     for (const b of document.querySelectorAll('[data-lang]')) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     }
-    renderPicker();
-    showMood(current, false);
     if (save) store.set(lang);
   }
 
   for (const b of document.querySelectorAll('[data-lang]')) {
     b.addEventListener('click', () => setLang(b.dataset.lang, true));
-  }
-
-  /* ------------------------------------------------------------------
-     Mood picker
-     ------------------------------------------------------------------ */
-  const picker = document.getElementById('picker');
-  const ansImg = document.getElementById('ans-img');
-  const ansName = document.getElementById('ans-name');
-  const ansText = document.getElementById('ans-text');
-
-  function renderPicker() {
-    picker.setAttribute('aria-label', lang === 'ru' ? 'Эмоция' : 'Mood');
-    picker.innerHTML = MOODS.map((m, i) => `
-      <button type="button" class="mood" role="radio" id="mood-${i + 1}" data-i="${i}"
-        aria-checked="${i === current}" tabindex="${i === current ? 0 : -1}">
-        <img src="assets/face-${i + 1}.png" alt="" width="64" height="64">
-        <span>${m[lang][0]}</span>
-      </button>`).join('');
-  }
-
-  function showMood(i, animate) {
-    current = i;
-    for (const b of picker.querySelectorAll('.mood')) {
-      const on = Number(b.dataset.i) === i;
-      b.setAttribute('aria-checked', String(on));
-      b.tabIndex = on ? 0 : -1;
-    }
-    const [name, text] = MOODS[i][lang];
-    const apply = () => {
-      ansImg.src = `assets/face-${i + 1}.png`;
-      ansName.textContent = name;
-      ansText.textContent = text;
-      ansText.classList.remove('fade');
-    };
-    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      ansText.classList.add('fade');
-      setTimeout(apply, 160);
-    } else {
-      apply();
-    }
-  }
-
-  picker.addEventListener('click', e => {
-    const b = e.target.closest('.mood');
-    if (b) showMood(Number(b.dataset.i), true);
-  });
-
-  picker.addEventListener('keydown', e => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    let i = null;
-    if (step) i = (current + step + MOODS.length) % MOODS.length;
-    if (e.key === 'Home') i = 0;
-    if (e.key === 'End') i = MOODS.length - 1;
-    if (i === null) return;
-    e.preventDefault();
-    showMood(i, true);
-    const b = picker.querySelector(`[data-i="${i}"]`);
-    b.focus();
-    b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-  });
-
-  /* ------------------------------------------------------------------
-     Voice-note waveforms
-     ------------------------------------------------------------------ */
-  const WAVE = [6, 10, 16, 12, 20, 24, 14, 9, 18, 22, 26, 17, 11, 8, 14, 21, 25, 19, 12, 7, 11, 16, 13, 9, 6, 10, 15, 12, 8, 5];
-  for (const el of document.querySelectorAll('.bars')) {
-    const count = el.closest('.phone') ? 22 : 30;
-    el.innerHTML = WAVE.slice(0, count).map(h => `<i style="height:${h}px"></i>`).join('');
   }
 
   /* ------------------------------------------------------------------
@@ -270,9 +206,10 @@
   onScroll();
 
   /* ------------------------------------------------------------------
-     Start
+     Start: saved choice, else the browser's language (ru* → Russian)
      ------------------------------------------------------------------ */
   const saved = store.get();
-  const browser = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-  setLang(saved || (/^ru\b/i.test(browser) ? 'ru' : 'en'), false);
+  const browser = (navigator.languages && navigator.languages[0]) || navigator.language || 'ru';
+  const first = saved || (/^ru\b/i.test(browser) ? 'ru' : 'en');
+  if (first !== 'ru') setLang(first, false);
 }
